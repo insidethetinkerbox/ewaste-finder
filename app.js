@@ -17,10 +17,11 @@ const ITEMS = [
   { id: 'small', reg: false, name: 'Small household appliances', eg: 'Irons, kettles, rice cookers, hair dryers, fans, air fryers and vacuum cleaners' },
   { id: 'games', reg: false, name: 'Game consoles', eg: 'Consoles and their controllers' },
   { id: 'audio', reg: false, name: 'Speakers, headphones and cameras', eg: 'Earbuds, home sound systems and projectors' },
+  { id: 'smart', reg: false, name: 'Smart home devices', eg: 'Digital door locks, doorbells, CCTV, security sensors, voice assistants, speakers, robot vacuums and switches. Take out any removable batteries first' },
   { id: 'cables', reg: false, name: 'Cables, chargers and computer bits', eg: 'Keyboards, mice, thumb drives, remote controls, calculators and torches' },
   { id: 'health', reg: false, name: 'Small health gadgets', eg: 'Blood pressure and blood glucose monitors' },
 ];
-const UNREG = ['small', 'games', 'audio', 'cables', 'health'];
+const UNREG = ['small', 'games', 'audio', 'smart', 'cables', 'health'];
 const ALL_REG = ['gadgets', 'battery', 'bulb', 'tube', 'recharge', 'large', 'ride'];
 
 const KINDS = {
@@ -31,9 +32,9 @@ const KINDS = {
   shop: { label: 'Shop drop-off (ALBA)', takes: ['battery', 'bulb', 'tube'], text: 'Batteries, light bulbs and light tubes', extra: 'Check with staff before you carry long tubes over.' },
   depot: { label: 'ALBA depot', takes: ALL_REG, text: 'All regulated e-waste, including large appliances' },
   drive: { label: 'Collection drive (ALBA)', takes: ALL_REG, text: 'All regulated e-waste, including large appliances', drive: true },
-  kgs: { label: 'KGS bin', takes: UNREG, text: 'Small appliances, game consoles, speakers, cables and chargers', slot: '45 × 15 cm', unreg: true },
-  shell: { label: 'Shell-Metalo bin', takes: UNREG, text: 'Small appliances, game consoles, speakers, cables and chargers', slot: '45 × 15 cm', unreg: true },
-  virogreen: { label: 'Virogreen / SG E-Waste bin', takes: UNREG, text: 'Small appliances, game consoles, speakers, cables and chargers', slot: '50 × 22 cm', unreg: true },
+  kgs: { label: 'KGS bin', takes: UNREG, text: 'Small appliances, smart home devices, game consoles, speakers, cables and chargers', slot: '45 × 15 cm', unreg: true },
+  shell: { label: 'Shell-Metalo bin', takes: UNREG, text: 'Small appliances, smart home devices, game consoles, speakers, cables and chargers', slot: '45 × 15 cm', unreg: true },
+  virogreen: { label: 'Virogreen / SG E-Waste bin', takes: UNREG, text: 'Small appliances, smart home devices, game consoles, speakers, cables and chargers', slot: '50 × 22 cm', unreg: true },
 };
 const PAGE = 15;
 
