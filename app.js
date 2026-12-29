@@ -142,7 +142,7 @@ function card(p, tag, why) {
   if (why) c.append(el('p', { className: 'why', textContent: why }));
   c.append(
     el('div', { className: 'card-head' },
-      el('h3', {}, el('a', { href: mapsLink(p), target: '_blank', rel: 'noopener', textContent: p.name })),
+      el('h3', {}, el('a', { href: mapsLink(p), target: '_blank', rel: 'noopener', textContent: '📍\u00a0' + p.name + '\u00a0↗' })),
       el('span', { className: 'km', textContent: showKm(p.km) })),
     el('span', { className: 'kind' + (k.unreg ? ' unreg' : k.drive ? ' drive' : ''), textContent: k.label }));
   const addr = [p.address === p.name ? '' : p.address, p.postcode ? 'Singapore ' + p.postcode : ''].filter(Boolean).join(', ');

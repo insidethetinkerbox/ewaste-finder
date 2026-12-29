@@ -84,10 +84,12 @@ details[open] { flex-basis: 100%; }
 /* Accents: butterfly blue marks regulated e-waste, warm red marks unregulated. Never used for small text. */
 fieldset, .kind { --accent: var(--blue); }
 fieldset.unreg, .kind.unreg { --accent: var(--orange); }
-legend::before, .kind::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .45em; border-radius: 2px; background: var(--accent); }
-.kind::before { border-radius: 50%; }
+legend::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .45em; border-radius: 2px; background: var(--accent); }
 .check input { accent-color: var(--accent); }
-.card h3 a { text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
-.card h3 a:hover { text-decoration-color: var(--orange); }
+.card h3 a { display: inline-block; background: var(--blue); color: var(--cream); border-radius: 8px; padding: 9px 14px; font-weight: 900; font-size: 21px; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.card h3 a:focus-visible { outline-color: var(--navy); }
+.card .km { padding-top: 9px; }
+.kind { border: 2px solid var(--accent); border-radius: 8px; padding: 4px 10px; background: #fff; align-self: flex-start; }
 
 footer { margin-top: 40px; padding: 16px; border: 1.5px solid var(--grey); border-radius: 10px; font-size: 14px; display: grid; gap: 10px; background: var(--paper); overflow-wrap: anywhere; }
