@@ -103,7 +103,7 @@ function drawItems() {
     [true, 'Regulated e-waste', 'Covered by the national scheme, and collected by ALBA.'],
     [false, 'Unregulated e-waste', 'Everything else with a plug or battery. ALBA’s bins don’t take these, but KGS, Shell-Metalo and Virogreen bins do.'],
   ]) {
-    const f = el('fieldset', {}, el('legend', { textContent: title }), el('p', { className: 'about', textContent: about }));
+    const f = el('fieldset', { className: reg ? '' : 'unreg' }, el('legend', { textContent: title }), el('p', { className: 'about', textContent: about }));
     for (const it of ITEMS.filter(i => i.reg === reg)) {
       const box = el('input', { type: 'checkbox', value: it.id });
       box.addEventListener('change', () => { box.checked ? picked.add(it.id) : picked.delete(it.id); shown = PAGE; draw(); });
