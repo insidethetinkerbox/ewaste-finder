@@ -60,7 +60,12 @@ legend { padding: 0; font-weight: 900; }
 .check small { grid-column: 2; font-size: 14px; }
 @media (min-width: 721px) { .groups { grid-template-columns: 1fr 1fr; gap: 32px; } }
 
-.status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; background: var(--cream); border: 1.5px dashed var(--navy); border-radius: 10px; padding: 12px 16px; }
+.status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; background: var(--orange); color: var(--cream); border-radius: 12px; padding: 22px 24px; position: relative; font-weight: 900; font-size: 22px; line-height: 1.3; }
+/* Topstitching: bechamel dashes just inside the edge. */
+.status::before { content: ""; position: absolute; inset: 7px; border: 2.5px dashed var(--cream); border-radius: 7px; pointer-events: none; }
+.status p { flex: 1 1 14em; }
+.status .link { padding: 0; font-weight: 900; font-size: 19px; text-align: left; text-decoration-thickness: 2px; }
+.status .link:focus-visible { outline-color: var(--navy); }
 .nearest { display: grid; gap: 12px; }
 @media (min-width: 721px) { .nearest { grid-template-columns: 1fr 1fr; } .nearest .card:last-child { grid-column: 1 / -1; } }
 .list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 12px; }
@@ -92,3 +97,4 @@ legend::before { content: ""; display: inline-block; width: .7em; height: .7em; 
 .kind { border: 2px solid var(--accent); border-radius: 8px; padding: 4px 10px; background: #fff; align-self: flex-start; }
 
 footer { margin-top: 40px; padding: 16px; border: 1.5px solid var(--grey); border-radius: 10px; font-size: 14px; display: grid; gap: 10px; background: var(--paper); overflow-wrap: anywhere; }
+#results, #items-h { scroll-margin-top: 16px; }
