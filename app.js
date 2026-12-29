@@ -8,7 +8,7 @@ const REPORT_TO = 'nea_qsm' + '@' + 'nea.gov.sg';
 // What people can tick. "takes" in KINDS below says which places accept each one.
 const ITEMS = [
   { id: 'gadgets', reg: true, name: 'Computers, phones and power banks', eg: 'Laptops, tablets, printers, Wi-Fi routers, TV set-top boxes, monitors and small TVs' },
-  { id: 'battery', reg: true, name: 'Household batteries', eg: 'AA, AAA, C, D, 9-volt and button batteries' },
+  { id: 'battery', reg: true, name: 'Household batteries', eg: 'AA, AAA, AAAA, C, D, 9-volt and button cell batteries only' },
   { id: 'bulb', reg: true, name: 'Light bulbs', eg: 'Ordinary bulbs, not long tubes' },
   { id: 'tube', reg: true, name: 'Long light tubes', eg: 'Fluorescent and LED tubes' },
   { id: 'recharge', reg: true, name: 'Loose rechargeable batteries', eg: 'Ones you’ve taken out of a device. Tape over the ends first' },
@@ -25,9 +25,9 @@ const UNREG = ['small', 'games', 'audio', 'smart', 'cables', 'health'];
 const ALL_REG = ['gadgets', 'battery', 'bulb', 'tube', 'recharge', 'large', 'ride'];
 
 const KINDS = {
-  '3in1': { label: '3-in-1 bin (ALBA)', takes: ['gadgets', 'battery', 'bulb'], text: 'Computers, phones, power banks, batteries and light bulbs', slot: '50 × 25 cm' },
-  bulb: { label: 'Battery and bulb bin (ALBA)', takes: ['battery', 'bulb'], text: 'Household batteries and light bulbs only' },
-  battery: { label: 'Battery-only bin (ALBA)', takes: ['battery'], text: 'Household batteries only' },
+  '3in1': { label: '3-in-1 bin (ALBA)', takes: ['gadgets', 'battery', 'bulb'], text: 'Computers, phones, power banks, batteries and light bulbs', extra: 'Batteries: AA, AAA, AAAA, C, D, 9-volt and button cell only.', slot: '50 × 25 cm' },
+  bulb: { label: 'Batteries & Bulbs bin (ALBA)', takes: ['battery', 'bulb'], text: 'Light bulbs and household batteries', extra: 'Batteries: AA, AAA, AAAA, C, D, 9-volt and button cell only.' },
+  battery: { label: 'Batteries bin (ALBA)', takes: ['battery'], text: 'Household batteries', extra: 'AA, AAA, AAAA, C, D, 9-volt and button cell only.' },
   counter: { label: 'Shop counter (ALBA)', takes: ['gadgets', 'battery'], text: 'Computers, phones, power banks and batteries' },
   shop: { label: 'Shop drop-off (ALBA)', takes: ['battery', 'bulb', 'tube'], text: 'Batteries, light bulbs and light tubes', extra: 'Check with staff before you carry long tubes over.' },
   depot: { label: 'ALBA depot', takes: ALL_REG, text: 'All regulated e-waste, including large appliances' },
