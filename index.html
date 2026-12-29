@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Browser safety rules: only this site's own scripts may run, and it only talks to itself. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Where to recycle e-waste in Singapore | The Tinkerbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffcc00'/%3E%3Cpath d='M9 12h14l-1.5 13h-11zM7 12h18M13 8h6' fill='none' stroke='%2314283f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Type in your postal code to find the nearest e-waste bins in Singapore, what each one takes, and a Google Maps link to get there.">
+<meta property="og:title" content="Where to recycle e-waste in Singapore">
+<meta property="og:description" content="Type in your postal code to find the nearest e-waste bins, what each one takes, and how to get there.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;900&display=swap">
+<!-- Change the ?v= number after an update, so browsers fetch the new file instead of an old saved copy. -->
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="label">The Tinkerbox · e-waste finder</div>
+    <h1>Where to recycle <span class="keep">e-waste</span></h1>
+  </header>
+
+  <main>
+    <form id="form" class="capture" novalidate>
+      <p class="lead">Type in your postal code and I’ll list the bins nearest to you, with what each one takes.</p>
+      <label class="t" for="postcode">Your postal code</label>
+      <div class="ask">
+        <input id="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="e.g. 560123" aria-describedby="error">
+        <button class="btn primary">Find bins</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <section class="items" aria-labelledby="items-h">
+      <div class="items-head">
+        <h2 id="items-h">What are you recycling?</h2>
+        <button type="button" id="clear" class="link" hidden>Clear ticks</button>
+      </div>
+      <p class="hint">Tick anything you’d like to drop off, or leave it blank to see every place.</p>
+      <div class="groups" id="groups"></div>
+      <button type="button" id="see" class="btn primary" hidden>Show the places</button>
+    </section>
+
+    <div id="results" hidden>
+      <div class="status"><p id="status" role="status"></p><button type="button" id="change" class="link">Change what I’m recycling</button></div>
+      <section aria-labelledby="near-h">
+        <h2 id="near-h" class="bar">Nearest bin for each kind of e-waste</h2>
+        <div id="nearest" class="nearest"></div>
+      </section>
+      <section aria-labelledby="all-h">
+        <h2 id="all-h" class="bar">All places, nearest first</h2>
+        <p id="count" class="hint"></p>
+        <ol id="list" class="list"></ol>
+        <button type="button" id="more" class="btn">Show more places</button>
+      </section>
+    </div>
+    <noscript><p class="note">This page needs JavaScript switched on to work out distances.</p></noscript>
+  </main>
+
+  <footer>
+    <p>This information is from publicly available information from <a href="https://www.nea.gov.sg/">https://www.nea.gov.sg/</a>, as of <span id="checked">the last update</span>. Bins do get moved, so NEA’s <a href="https://www.nea.gov.sg/ways-to-get-involved/recycle-e-waste#find-a-collection-point">own page</a> has the final say.</p>
+    <p>Distances are in a straight line from your postal code, so the walk will be a bit longer. Postal code locations contain information from OneMap, accessed in June 2023 under its Open Data Licence. Your postal code stays on your device.</p>
+    <p>Made by Kay at The Tinkerbox. This isn’t an official NEA page, and I’m not part of NEA, ALBA or any of the recyclers.</p>
+  </footer>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

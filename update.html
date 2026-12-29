@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Update the e-waste list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="label">The Tinkerbox · e-waste finder</div><h1>Update the list</h1></header>
+  <main>
+    <div class="items">
+      <ol>
+        <li>In Chrome on your laptop, open <a href="https://www.nea.gov.sg/ways-to-get-involved/recycle-e-waste" target="_blank" rel="noopener">NEA’s e-waste page</a>.</li>
+        <li>Press ⌘S and choose “Webpage, HTML Only” as the format, then save.</li>
+        <li>Choose that saved file here. Nothing is uploaded.</li>
+      </ol>
+      <p><input type="file" id="file" accept=".html,.htm,text/html" aria-label="Saved NEA page"></p>
+    </div>
+    <p id="out" class="note" role="status">Waiting for a file.</p>
+    <p><a id="save" class="btn primary" download="collection-points.json" hidden>Download the new list</a></p>
+    <p class="hint">Then upload the downloaded file to the <b>data</b> folder on GitHub, replacing the old collection-points.json. The date in the footer updates itself.</p>
+  </main>
+</div>
+<script src="update.js?v=1"></script>
+</body>
+</html>
