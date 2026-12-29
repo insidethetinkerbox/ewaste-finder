@@ -12,3 +12,6 @@ Open `update.html` on the live site and follow the three steps. Then replace `da
 ## Where things come from
 - Places: NEA's e-waste page, copied on the date in `data/collection-points.json`.
 - Postal codes: contains information from OneMap, accessed June 2023 (and earlier for older codes), under the Open Data Licence. Compiled from github.com/faezlatiff/SingaporePostalToLatLong and github.com/xkjyeah/singapore-postal-codes.
+
+## After changing app.js or style.css
+Raise the matching `?v=` number in `index.html`. The page uses it to spot updates, so visitors get the new version without a hard refresh.

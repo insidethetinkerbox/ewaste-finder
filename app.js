@@ -44,8 +44,8 @@ const el = (tag, props = {}, ...kids) => {
   n.append(...kids.filter(k => k != null));
   return n;
 };
-const getJSON = async url => {
-  const r = await fetch(url);
+const getJSON = async (url, options) => {
+  const r = await fetch(url, options);
   if (!r.ok) throw Object.assign(new Error(url), { status: r.status });
   return r.json();
 };
@@ -206,11 +206,29 @@ async function search(e) {
 }
 
 async function load() {
-  const d = await getJSON('data/collection-points.json');
+  const d = await getJSON('data/collection-points.json', { cache: 'no-cache' }); // always ask for the newest list
   for (const p of d.points) { p.name = tidy(p.name); p.address = tidy(p.address); }
   $('checked').textContent = new Date(d.checked + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   return d;
 }
+
+/* ---------- Keeping the page up to date ---------- */
+// Browsers hold on to a copy of the page for about 10 minutes. This asks GitHub for the newest one, and reloads if the
+// ?v= numbers in index.html have changed. It never reloads once someone has started typing, ticking or searching.
+const versions = html => (html.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).sort().join();
+async function checkForUpdate() {
+  try {
+    const r = await fetch(location.pathname, { cache: 'no-cache' });
+    const newest = r.ok ? versions(await r.text()) : '';
+    if (!newest || newest === versions(document.documentElement.outerHTML)) return;
+    if (from || picked.size || $('postcode').value || sessionStorage.getItem('updated') === newest) return;
+    sessionStorage.setItem('updated', newest); // only try once for each version
+    location.reload();
+  } catch { /* offline or blocked: carry on with this copy */ }
+}
+checkForUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+addEventListener('pageshow', e => { if (e.persisted) checkForUpdate(); });
 
 drawItems();
 let loading = load();
