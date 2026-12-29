@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;900&display=swap">
 <!-- Change the ?v= number after an update, so browsers fetch the new file instead of an old saved copy. -->
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="wrap">
@@ -49,15 +49,15 @@
     <div id="results" hidden>
       <div class="status"><p id="status" role="status"></p><button type="button" id="change" class="link">Change what I’m recycling</button></div>
       <section id="near" aria-labelledby="near-h">
-        <h2 id="near-h" class="bar">Nearest bin for each kind of <span class="keep">e-waste</span></h2>
+        <h2 id="near-h" class="bar">Three bins near you</h2>
         <div id="nearest" class="nearest"></div>
       </section>
-      <section aria-labelledby="all-h">
-        <h2 id="all-h" class="bar">All places, nearest first</h2>
+      <section id="all" aria-labelledby="all-h">
+        <h2 id="all-h" class="bar">Further locations, nearest first</h2>
         <p id="count" class="hint"></p>
         <ol id="list" class="list"></ol>
-        <button type="button" id="more" class="btn">Show more places</button>
       </section>
+      <button type="button" id="more" class="btn primary">Show further locations</button>
     </div>
     <noscript><p class="note">This page needs JavaScript switched on to work out distances.</p></noscript>
   </main>
@@ -68,6 +68,6 @@
     <p>Made by Kay at The Tinkerbox. This isn’t an official NEA page, and I’m not part of NEA, ALBA or any of the recyclers.</p>
   </footer>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

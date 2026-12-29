@@ -36,7 +36,8 @@ const KINDS = {
   shell: { label: 'Shell-Metalo bin', takes: UNREG, text: 'Small appliances, smart home devices, game consoles, speakers, cables and chargers', slot: '45 × 15 cm', unreg: true },
   virogreen: { label: 'Virogreen / SG E-Waste bin', takes: UNREG, text: 'Small appliances, smart home devices, game consoles, speakers, cables and chargers', slot: '50 × 22 cm', unreg: true },
 };
-const PAGE = 15;
+const FIRST = 3; // places shown to begin with
+const MORE = 10; // places each press of "Show further locations" adds
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -97,7 +98,7 @@ const hour = d => d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-di
 const upcoming = p => p.dates.filter(d => sg(d[1]) > new Date());
 
 /* ---------- Building the page ---------- */
-let data, from, code, note, picked = new Set(), shown = PAGE;
+let data, from, code, note, picked = new Set(), further = 0;
 
 function drawItems() {
   for (const [reg, title, about] of [
@@ -107,7 +108,7 @@ function drawItems() {
     const f = el('fieldset', { className: reg ? '' : 'unreg' }, el('legend', { textContent: title }), el('p', { className: 'about', textContent: about }));
     for (const it of ITEMS.filter(i => i.reg === reg)) {
       const box = el('input', { type: 'checkbox', value: it.id });
-      box.addEventListener('change', () => { box.checked ? picked.add(it.id) : picked.delete(it.id); shown = PAGE; draw(); });
+      box.addEventListener('change', () => { box.checked ? picked.add(it.id) : picked.delete(it.id); further = 0; draw(); });
       f.append(el('label', { className: 'check' }, box, el('b', { textContent: it.name }), el('small', { textContent: it.eg })));
     }
     $('groups').append(f);
@@ -168,18 +169,24 @@ function draw() {
   const all = data.points.filter(p => !KINDS[p.kind].drive || upcoming(p).length)
     .map(p => ({ ...p, km: km(from, p) })).sort((a, b) => a.km - b.km);
 
-  // Nothing ticked: lead with the two answers most people need. Something ticked: go straight to the places that take it.
+  // Always start with three places. Nothing ticked: the nearest bin for each kind of e-waste, then the next closest bin.
+  // Something ticked: the three nearest places that take it.
   $('near').hidden = picked.size > 0;
+  const reg = all.find(p => p.kind === '3in1'), unreg = all.find(p => KINDS[p.kind].unreg);
+  const top = [reg, unreg, all.find(p => p !== reg && p !== unreg && !KINDS[p.kind].drive)];
   $('nearest').replaceChildren(
-    card(all.find(p => p.kind === '3in1'), 'div', 'Regulated: computers, phones, batteries and bulbs'),
-    card(all.find(p => KINDS[p.kind].unreg), 'div', 'Unregulated: irons, kettles, cables and so on'));
+    card(top[0], 'div', 'Regulated: computers, phones, batteries and bulbs'),
+    card(top[1], 'div', 'Unregulated: irons, kettles, cables and so on'),
+    card(top[2], 'div', 'Also close by'));
 
-  const hits = picked.size ? all.filter(p => KINDS[p.kind].takes.some(t => picked.has(t))) : all;
+  const hits = picked.size ? all.filter(p => KINDS[p.kind].takes.some(t => picked.has(t))) : all.filter(p => !top.includes(p));
+  const showing = picked.size ? FIRST + further : further;
+  $('all').hidden = !showing;
   $('status').textContent = note || (picked.size ? `Places near ${code} for: ${ITEMS.filter(i => picked.has(i.id)).map(i => i.name.toLowerCase()).join('; ')}.` : `Showing places near ${code}.`);
-  $('all-h').textContent = picked.size ? 'Places that take what you ticked, nearest first' : 'All places, nearest first';
-  $('count').textContent = `${hits.length.toLocaleString('en-GB')} places across Singapore${picked.size > 1 ? ' take at least one thing you ticked' : ''}.`;
-  $('list').replaceChildren(...hits.slice(0, shown).map(p => card(p, 'li')));
-  $('more').hidden = shown >= hits.length;
+  $('all-h').textContent = picked.size ? 'Places that take what you ticked, nearest first' : 'Further locations, nearest first';
+  $('count').textContent = `${hits.length.toLocaleString('en-GB')} ${picked.size ? 'places' : 'more places'} across Singapore${picked.size > 1 ? ' take at least one thing you ticked' : ''}.`;
+  $('list').replaceChildren(...hits.slice(0, showing).map(p => card(p, 'li')));
+  $('more').hidden = showing >= hits.length;
 }
 
 const goTo = id => $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -193,7 +200,7 @@ async function search(e) {
     data ??= await loading;
     const spot = await locate(typed);
     if (!spot) { $('error').textContent = `I can’t find ${typed}. Could you check it, or try a building nearby?`; $('postcode').focus(); return; }
-    from = spot; code = typed; shown = PAGE;
+    from = spot; code = typed; further = 0;
     note = spot.near ? `${code} isn’t in my list yet, so distances are from ${spot.near}, the closest number I have. They may be a little off.` : '';
     $('results').hidden = false;
     draw();
@@ -236,5 +243,5 @@ loading.catch(() => {});
 $('form').addEventListener('submit', search);
 $('see').addEventListener('click', search);
 $('change').addEventListener('click', () => goTo('items-h'));
-$('more').addEventListener('click', () => { const n = shown; shown += PAGE; draw(); $('list').children[n]?.querySelector('a').focus(); });
-$('clear').addEventListener('click', () => { picked.clear(); document.querySelectorAll('.check input').forEach(b => { b.checked = false; }); shown = PAGE; draw(); });
+$('more').addEventListener('click', () => { const n = $('all').hidden ? 0 : $('list').children.length; further += MORE; draw(); $('list').children[n]?.querySelector('a').focus(); });
+$('clear').addEventListener('click', () => { picked.clear(); document.querySelectorAll('.check input').forEach(b => { b.checked = false; }); further = 0; draw(); });
