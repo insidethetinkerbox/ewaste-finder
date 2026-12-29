@@ -259,7 +259,6 @@ drawItems();
 let loading = load();
 loading.catch(() => {});
 $('form').addEventListener('submit', search);
-$('see').addEventListener('click', search);
 $('change').addEventListener('click', () => goTo('items-h'));
 $('more').addEventListener('click', () => { const n = $('all').hidden ? 0 : $('list').children.length; further += MORE; draw(); $('list').children[n]?.querySelector('a').focus(); });
 $('clear').addEventListener('click', () => { picked.clear(); document.querySelectorAll('.check input').forEach(b => { b.checked = false; }); further = 0; draw(); });

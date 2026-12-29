@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;900&display=swap">
 <!-- Change the ?v= number after an update, so browsers fetch the new file instead of an old saved copy. -->
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="wrap">
@@ -26,25 +26,20 @@
   </header>
 
   <main>
-    <form id="form" class="capture" novalidate>
+    <form id="form" class="ask" novalidate>
       <p class="lead">Type in your postal code and I’ll list the bins nearest to you, with what each one takes.</p>
       <label class="t" for="postcode">Your postal code</label>
-      <div class="ask">
-        <input id="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="e.g. 560123" aria-describedby="error">
-        <button class="btn primary">Find bins</button>
-      </div>
+      <input id="postcode" inputmode="numeric" autocomplete="postal-code" enterkeyhint="search" maxlength="6" placeholder="e.g. 560123" aria-describedby="error">
       <p id="error" class="error" role="alert"></p>
-    </form>
 
-    <section class="items" aria-labelledby="items-h">
       <div class="items-head">
         <h2 id="items-h">What are you recycling?</h2>
         <button type="button" id="clear" class="link" hidden>Clear ticks</button>
       </div>
-      <p class="hint">Tick anything you’d like to drop off, or leave it blank to see every place.</p>
+      <p class="hint">This bit’s optional. Tick what you’d like to drop off, or skip it to see every kind of bin.</p>
       <div class="groups" id="groups"></div>
-      <button type="button" id="see" class="btn primary">Show the places</button>
-    </section>
+      <div class="go"><button id="see" class="btn primary">Show nearest locations</button></div>
+    </form>
 
     <div id="results" hidden>
       <div class="status"><p id="status" role="status"></p><button type="button" id="change" class="link">Change what I’m recycling</button></div>
@@ -68,6 +63,6 @@
     <p>Made by Kay at The Tinkerbox. This isn’t an official NEA page, and I’m not part of NEA, ALBA or any of the recyclers.</p>
   </footer>
 </div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
