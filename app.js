@@ -24,6 +24,9 @@ const ITEMS = [
 const UNREG = ['small', 'games', 'audio', 'smart', 'cables', 'health'];
 const ALL_REG = ['gadgets', 'battery', 'bulb', 'tube', 'recharge', 'large', 'ride'];
 
+// ALBA's own page for collection drive dates
+const ALBA_DRIVES = 'https://alba-ewaste.sg/drop-off-at-collection-events/';
+
 const KINDS = {
   '3in1': { label: '3-in-1 bin (ALBA)', takes: ['gadgets', 'battery', 'bulb'], text: 'Computers, phones, power banks, batteries and light bulbs', extra: 'Batteries: AA, AAA, AAAA, C, D, 9-volt and button cell only.', slot: '50 × 25 cm' },
   bulb: { label: 'Batteries & Bulbs bin (ALBA)', takes: ['battery', 'bulb'], text: 'Light bulbs and household batteries', extra: 'Batteries: AA, AAA, AAAA, C, D, 9-volt and button cell only.' },
@@ -167,7 +170,9 @@ function card(p, tag, why) {
     el('span', { className: 'kind' + (k.unreg ? ' unreg' : k.drive ? ' drive' : ''), textContent: k.label }));
   const addr = [p.address === p.name ? '' : p.address, p.postcode ? 'Singapore ' + p.postcode : ''].filter(Boolean).join(', ');
   if (addr) c.append(el('p', { className: 'addr', textContent: addr }));
-  if (k.drive) c.append(el('p', { className: 'match', textContent: 'Only on ' + when(upcoming(p)) }));
+  if (k.drive) c.append(
+    el('p', { className: 'match', textContent: 'Only on ' + when(upcoming(p)) }),
+    el('p', { className: 'extra' }, 'Check with ', el('a', { href: ALBA_DRIVES, target: '_blank', rel: 'noopener', textContent: 'ALBA' }), ' before you go, as dates can change.'));
   c.append(el('p', { className: 'takes', textContent: 'Takes: ' + k.text }));
   if (picked.size > 1 && !why) {
     const yes = ITEMS.filter(i => picked.has(i.id) && k.takes.includes(i.id));
