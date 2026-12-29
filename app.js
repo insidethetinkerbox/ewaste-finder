@@ -96,7 +96,7 @@ const hour = d => d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-di
 const upcoming = p => p.dates.filter(d => sg(d[1]) > new Date());
 
 /* ---------- Building the page ---------- */
-let data, from, picked = new Set(), shown = PAGE;
+let data, from, code, note, picked = new Set(), shown = PAGE;
 
 function drawItems() {
   for (const [reg, title, about] of [
@@ -167,13 +167,16 @@ function draw() {
   const all = data.points.filter(p => !KINDS[p.kind].drive || upcoming(p).length)
     .map(p => ({ ...p, km: km(from, p) })).sort((a, b) => a.km - b.km);
 
-  // The two answers most people need, whatever is ticked.
+  // Nothing ticked: lead with the two answers most people need. Something ticked: go straight to the places that take it.
+  $('near').hidden = picked.size > 0;
   $('nearest').replaceChildren(
     card(all.find(p => p.kind === '3in1'), 'div', 'Regulated: computers, phones, batteries and bulbs'),
     card(all.find(p => KINDS[p.kind].unreg), 'div', 'Unregulated: irons, kettles, cables and so on'));
 
   const hits = picked.size ? all.filter(p => KINDS[p.kind].takes.some(t => picked.has(t))) : all;
-  $('count').textContent = picked.size ? `${hits.length.toLocaleString('en-GB')} places take at least one thing you ticked.` : `${hits.length.toLocaleString('en-GB')} places across Singapore.`;
+  $('status').textContent = note || (picked.size ? `Places near ${code} for: ${ITEMS.filter(i => picked.has(i.id)).map(i => i.name.toLowerCase()).join('; ')}.` : `Showing places near ${code}.`);
+  $('all-h').textContent = picked.size ? 'Places that take what you ticked, nearest first' : 'All places, nearest first';
+  $('count').textContent = `${hits.length.toLocaleString('en-GB')} places across Singapore${picked.size > 1 ? ' take at least one thing you ticked' : ''}.`;
   $('list').replaceChildren(...hits.slice(0, shown).map(p => card(p, 'li')));
   $('more').hidden = shown >= hits.length;
 }
@@ -182,19 +185,18 @@ const goTo = id => $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced
 
 async function search(e) {
   e.preventDefault();
-  const code = $('postcode').value.replace(/\D/g, '');
+  const typed = $('postcode').value.replace(/\D/g, '');
   $('error').textContent = '';
-  if (code.length !== 6) { $('error').textContent = 'Singapore postal codes have 6 digits. Could you check yours?'; $('postcode').focus(); return; }
+  if (typed.length !== 6) { $('error').textContent = typed ? 'Singapore postal codes have 6 digits. Could you check yours?' : 'Type in your 6-digit postal code first, so I know where to look.'; $('postcode').focus(); return; }
   try {
     data ??= await loading;
-    const spot = await locate(code);
-    if (!spot) { $('error').textContent = `I can’t find ${code}. Could you check it, or try a building nearby?`; $('postcode').focus(); return; }
-    from = spot; shown = PAGE;
-    $('status').textContent = spot.near ? `${code} isn’t in my list yet, so distances are from ${spot.near}, the closest number I have. They may be a little off.` : `Showing places near ${code}.`;
+    const spot = await locate(typed);
+    if (!spot) { $('error').textContent = `I can’t find ${typed}. Could you check it, or try a building nearby?`; $('postcode').focus(); return; }
+    from = spot; code = typed; shown = PAGE;
+    note = spot.near ? `${code} isn’t in my list yet, so distances are from ${spot.near}, the closest number I have. They may be a little off.` : '';
     $('results').hidden = false;
     draw();
     $('postcode').blur();
-    $('see').hidden = false;
     goTo('results');
   } catch (err) {
     loading = load(); loading.catch(() => {});
@@ -213,7 +215,7 @@ drawItems();
 let loading = load();
 loading.catch(() => {});
 $('form').addEventListener('submit', search);
-$('see').addEventListener('click', () => goTo('results'));
+$('see').addEventListener('click', search);
 $('change').addEventListener('click', () => goTo('items-h'));
 $('more').addEventListener('click', () => { const n = shown; shown += PAGE; draw(); $('list').children[n]?.querySelector('a').focus(); });
 $('clear').addEventListener('click', () => { picked.clear(); document.querySelectorAll('.check input').forEach(b => { b.checked = false; }); shown = PAGE; draw(); });
