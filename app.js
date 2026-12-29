@@ -115,26 +115,44 @@ function drawItems() {
   }
 }
 
-function reportText(p, what) {
+// What people can report. Each choice is: button wording, email subject, and the sentence in the email.
+const REPORTS = {
+  bin: { title: 'Report a full or missing bin', choices: [
+    ['It’s full', 'E-waste bin full', 'I’d like to report an e-waste bin that is full.'],
+    ['It’s missing', 'E-waste bin missing', 'I’d like to report an e-waste bin that is missing.']] },
+  counter: { title: 'Report a problem here', choices: [
+    ['They didn’t take my item', 'E-waste counter not accepting items', 'I tried to drop off e-waste at this counter, but they didn’t take it.'],
+    ['The details are wrong', 'E-waste counter details wrong', 'The details listed for this e-waste counter look wrong.']] },
+  drive: { title: 'Report a problem with this drive', choices: [
+    ['It wasn’t there', 'E-waste collection drive not there', 'I went to this e-waste collection drive on a listed date, but it wasn’t there.'],
+    ['The details are wrong', 'E-waste collection drive details wrong', 'The details listed for this e-waste collection drive look wrong.']] },
+  depot: { title: 'Report a problem here', choices: [
+    ['They didn’t take my item', 'E-waste depot not accepting items', 'I tried to drop off e-waste at this depot, but they didn’t take it.'],
+    ['The details are wrong', 'E-waste depot details wrong', 'The details listed for this e-waste depot look wrong.']] },
+};
+const when = dates => dates.map(([a, b]) => `${day(sg(a))}, ${hour(sg(a))} to ${hour(sg(b))}`).join('; and ');
+
+function reportText(p, subject, sentence) {
   return {
-    subject: `E-waste bin ${what}: ${p.name}${p.postcode ? ' (' + p.postcode + ')' : ''}`,
-    body: `Hello,\n\nI’d like to report an e-waste bin that is ${what}.\n\nPlace: ${p.name}\nAddress: ${p.address}${p.postcode ? ', Singapore ' + p.postcode : ''}\nBin type: ${KINDS[p.kind].label}\nDate seen: ${day(new Date())}\n\nThank you.`,
+    subject: `${subject}: ${p.name}${p.postcode ? ' (' + p.postcode + ')' : ''}`,
+    body: `Hello,\n\n${sentence}\n\nPlace: ${p.name}\nAddress: ${p.address}${p.postcode ? ', Singapore ' + p.postcode : ''}\nType: ${KINDS[p.kind].label}\n${KINDS[p.kind].drive ? `Dates listed: ${when(p.dates)}\n` : ''}Date reported: ${day(new Date())}\n\nThank you.`,
   };
 }
 function report(p) {
+  const r = REPORTS[p.kind] || REPORTS.bin;
   const row = el('div', { className: 'report' });
-  for (const what of ['full', 'missing']) {
-    const t = reportText(p, what);
-    row.append(el('a', { className: 'btn', textContent: `It’s ${what}`, href: `mailto:${REPORT_TO}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}` }));
+  for (const [button, subject, sentence] of r.choices) {
+    const t = reportText(p, subject, sentence);
+    row.append(el('a', { className: 'btn', textContent: button, href: `mailto:${REPORT_TO}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}` }));
   }
   const copy = el('button', { type: 'button', className: 'btn', textContent: 'Copy the details instead' });
   copy.addEventListener('click', async () => {
-    const t = reportText(p, 'full or missing');
+    const t = reportText(p, 'E-waste collection point problem', 'I’d like to report a problem with this e-waste collection point: (please say what’s wrong)');
     try { await navigator.clipboard.writeText(`To: ${REPORT_TO}\nSubject: ${t.subject}\n\n${t.body}`); copy.textContent = 'Copied'; }
     catch { copy.textContent = 'Sorry, copying didn’t work'; }
   });
   row.append(copy);
-  return el('details', {}, el('summary', { textContent: 'Report a full or missing bin' }),
+  return el('details', {}, el('summary', { textContent: r.title }),
     el('p', { textContent: 'This opens an email to NEA for you to check and send.' }), row);
 }
 
@@ -149,7 +167,7 @@ function card(p, tag, why) {
     el('span', { className: 'kind' + (k.unreg ? ' unreg' : k.drive ? ' drive' : ''), textContent: k.label }));
   const addr = [p.address === p.name ? '' : p.address, p.postcode ? 'Singapore ' + p.postcode : ''].filter(Boolean).join(', ');
   if (addr) c.append(el('p', { className: 'addr', textContent: addr }));
-  if (k.drive) c.append(el('p', { className: 'match', textContent: 'Only on ' + upcoming(p).map(([a, b]) => `${day(sg(a))}, ${hour(sg(a))} to ${hour(sg(b))}`).join('; and ') }));
+  if (k.drive) c.append(el('p', { className: 'match', textContent: 'Only on ' + when(upcoming(p)) }));
   c.append(el('p', { className: 'takes', textContent: 'Takes: ' + k.text }));
   if (picked.size > 1 && !why) {
     const yes = ITEMS.filter(i => picked.has(i.id) && k.takes.includes(i.id));
@@ -159,7 +177,7 @@ function card(p, tag, why) {
   if (extra) c.append(el('p', { className: 'extra', textContent: extra }));
   c.append(el('div', { className: 'acts' },
     el('a', { className: 'btn', href: directions(p), target: '_blank', rel: 'noopener', textContent: 'Directions' }),
-    k.drive || p.kind === 'depot' ? null : report(p)));
+    report(p)));
   return c;
 }
 
