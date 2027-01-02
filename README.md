@@ -15,3 +15,7 @@ Open `update.html` on the live site and follow the three steps. Then replace `da
 
 ## After changing app.js or style.css
 Raise the matching `?v=` number in `index.html`. The page uses it to spot updates, so visitors get the new version without a hard refresh.
+
+## Visit counts
+
+`index.html` loads GoatCounter, which counts visits at https://insidethetinkerbox.goatcounter.com. Postal codes and ticks aren't sent to it.

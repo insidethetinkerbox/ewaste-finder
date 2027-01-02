@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Browser safety rules: only this site's own scripts may run, and it only talks to itself. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<!-- Browser safety rules: only this site's own scripts and the GoatCounter visit counter may run, and it only talks to itself and GoatCounter. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://insidethetinkerbox.goatcounter.com; connect-src 'self' https://insidethetinkerbox.goatcounter.com; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Where to recycle e-waste in Singapore | The Tinkerbox</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffcc00'/%3E%3Cpath d='M9 12h14l-1.5 13h-11zM7 12h18M13 8h6' fill='none' stroke='%2314283f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -63,6 +63,8 @@
     <p>Made by Kay at <a href="https://www.insidethetinkerbox.com/">The Tinkerbox</a>. This isn’t an official NEA page, and I’m not part of NEA, ALBA or any of the recyclers.</p>
   </footer>
 </div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
+<!-- Visit counter. The path is fixed, so it only ever reports this page. Never put a postal code in the page address: GoatCounter would see it. -->
+<script data-goatcounter="https://insidethetinkerbox.goatcounter.com/count" data-goatcounter-settings='{"path":"/ewaste-finder/"}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
